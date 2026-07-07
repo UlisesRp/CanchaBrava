@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Brava - MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="game-header">
+    <div class="header-content">
+      <div class="brand-area">
+        <div class="brand-mark">👑</div>
+        <div>
+          <h1>Cancha Brava</h1>
+          <p>Operación RetaPunk - MVP 8.4</p>
+        </div>
+      </div>
+
+      <div class="rules-area">
+        <button id="rulesBtn" class="rules-btn">Reglas</button>
+
+        <div id="rulesBox" class="rules-box hidden">
+          <h3>Reglas MVP</h3>
+          <ul>
+            <li>Elige modo: 1 vs 1 o 1 vs COM.</li>
+            <li>Primero haz el volado.</li>
+            <li>Quien gana decide si empieza o cede.</li>
+            <li>Cada turno tiene 2 acciones.</li>
+            <li>Cada pieza solo puede moverse una vez por turno.</li>
+            <li>Conducción permite segundo movimiento con balón.</li>
+            <li>Si caes en el balón suelto, lo tomas.</li>
+            <li>Si estás junto al balón suelto, puedes usar Tomar balón.</li>
+            <li>Si te colocas junto a un rival con balón, puedes usar Robar balón como acción aparte.</li>
+            <li>El pase usa línea de fuego de centro a centro de casilla.</li>
+            <li>Si hay rival cerca de la trayectoria del pase, puede interceptar.</li>
+            <li>Solo puedes tirar desde la zona azul de tiro.</li>
+            <li>El tiro usa línea de fuego de centro a centro hacia portería.</li>
+            <li>Si hay rival en línea de tiro, puede bloquear.</li>
+            <li>El portero solo ataja si cubre su portería: B/C/D de su columna.</li>
+            <li>Si la portería está vacía y el tiro llega limpio, es gol directo.</li>
+            <li>Si el portero ataja, se queda con balón y cambia el turno.</li>
+            <li>Toda jugada con dados se lanza dando click al dado y luego se cierra con Aceptar.</li>
+            <li>Después de cerrar dados, las jugadas clave muestran una microcinemática.</li>
+            <li>Gana el primero en llegar a 3 goles.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-layout">
+
+    <section class="board-zone">
+      <div class="match-title">
+        <span class="team-name red-name">Rojo</span>
+        <span class="versus">VS</span>
+        <span class="team-name blue-name">Azul</span>
+      </div>
+
+      <div class="board-wrapper">
+        <div id="board" class="board"></div>
+      </div>
+
+      <section class="bottom-info">
+        <div class="selected-player-card">
+          <h3>Jugador</h3>
+          <div id="playerStatsBox" class="player-stats">
+            <p>Selecciona una pieza para ver sus stats.</p>
+          </div>
+        </div>
+
+        <div class="stats-help-card">
+          <h3>Stats</h3>
+
+          <div class="stats-grid">
+            <div>
+              <strong>VEL</strong>
+              <span>Movimiento</span>
+            </div>
+
+            <div>
+              <strong>CTRL</strong>
+              <span>Control</span>
+            </div>
+
+            <div>
+              <strong>PAT</strong>
+              <span>Patada / pase</span>
+            </div>
+
+            <div>
+              <strong>DEF</strong>
+              <span>Defensa</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="panel">
+      <h2>Partido</h2>
+
+      <div class="score">
+        <div class="score-card red-card">
+          <span>Rojo</span>
+          <strong id="redScore">0</strong>
+        </div>
+
+        <div class="score-card blue-card">
+          <span>Azul</span>
+          <strong id="blueScore">0</strong>
+        </div>
+      </div>
+
+      <div class="mode-box">
+        <h3>Modo</h3>
+        <p id="modeText">Modo actual: 1 vs 1</p>
+        <div class="mode-buttons">
+          <button id="pvpBtn" class="mode-active">1 vs 1</button>
+          <button id="cpuBtn">1 vs COM</button>
+        </div>
+      </div>
+
+      <div class="setup-buttons">
+        <button id="coinBtn">Hacer volado</button>
+      </div>
+
+      <div id="coinDecisionBox" class="coin-decision hidden">
+        <p id="coinDecisionText">Ganó el volado.</p>
+        <button id="startMeBtn">Empiezo yo</button>
+        <button id="startRivalBtn">Que empiece el rival</button>
+      </div>
+
+      <div class="action-area">
+        <h3>Acciones</h3>
+
+        <div class="buttons">
+          <button id="takeBallBtn">Tomar balón</button>
+          <button id="stealBtn">Robar balón</button>
+          <button id="passBtn">Pasar balón</button>
+          <button id="shootBtn">Tirar a gol</button>
+          <button id="endTurnBtn" class="wide-button">Terminar turno</button>
+        </div>
+      </div>
+
+      <p id="messageText" class="message">
+        Elige modo y haz el volado para saber quién empieza.
+      </p>
+
+      <div class="status-box">
+        <p id="turnText">Turno: pendiente de volado</p>
+        <p id="actionsText">Acciones restantes: 2</p>
+        <p id="selectedText">Jugador seleccionado: ninguno</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <div id="diceOverlay" class="dice-overlay hidden">
+    <div class="dice-box">
+      <h2 id="diceTitle">Dados</h2>
+      <p id="diceSubtitle" class="dice-subtitle">Prepara la tirada.</p>
+
+      <div class="dice-row">
+        <div class="dice-side">
+          <p id="diceNameA" class="dice-name">Jugador</p>
+          <div id="diceA" class="dice-face">🎲</div>
+          <p id="diceStatA" class="dice-stat">STAT</p>
+          <p id="diceTotalA" class="dice-total">Total: -</p>
+        </div>
+
+        <div id="diceSideB" class="dice-side">
+          <p id="diceNameB" class="dice-name">Rival</p>
+          <div id="diceB" class="dice-face">🎲</div>
+          <p id="diceStatB" class="dice-stat">STAT</p>
+          <p id="diceTotalB" class="dice-total">Total: -</p>
+        </div>
+      </div>
+
+      <button id="diceRollBtn" class="dice-roll-btn">🎲 Lanzar dados</button>
+      <button id="diceAcceptBtn" class="dice-accept-btn hidden">Aceptar</button>
+      <p id="diceFinalText" class="dice-final-text">Dale click al dado para resolver la jugada.</p>
+    </div>
+  </div>
+
+  <div id="cinematicOverlay" class="cinematic-overlay hidden">
+    <div class="cinematic-box">
+      <h2 id="cinematicTitle">Jugada</h2>
+      <p id="cinematicSubtitle" class="cinematic-subtitle">La jugada se resuelve.</p>
+
+      <div id="cinematicScene" class="cinematic-scene shot_goal">
+        <div class="cinematic-field">
+          <div class="cinematic-lines"></div>
+          <div class="cinematic-goal"></div>
+          <div class="cinematic-player cinematic-actor red"><span>⚽</span></div>
+          <div class="cinematic-player cinematic-target blue"><span>🧤</span></div>
+          <div class="cinematic-ball-mini"></div>
+          <div class="cinematic-impact">GOL</div>
+          <div class="cinematic-tag">CANCHA BRAVA</div>
+        </div>
+      </div>
+
+      <button id="cinematicContinueBtn" class="cinematic-continue-btn">Continuar</button>
+    </div>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
